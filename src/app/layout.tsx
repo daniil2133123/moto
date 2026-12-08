@@ -21,8 +21,7 @@ export const metadata: Metadata = {
     description: "Честный ремонт без переплат. Работаю сам, гарантия на работы. Смотри цены и записывайся!",
     type: "website",
     locale: "ru_RU",
-    // Сюда можно добавить ссылку на картинку (превью), если она есть в public. 
-    // Например: images: ["https://твой-сайт.vercel.app/garage.jpg"],
+    images: ["https://moto-one-pi.vercel.app/garage.jpg"],
   },
 };
 
