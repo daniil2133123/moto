@@ -214,7 +214,7 @@ export default function Home() {
             </h2>
           </div>
 
-          <div className="grid grid-cols-2 gap-4 sm:grid-cols-3">
+          <div className="grid grid-cols-3 gap-4 sm:grid-cols-4">
             {[
               "/garage.jpg", 
               "/photo1.jpg", 
@@ -222,6 +222,16 @@ export default function Home() {
               "/photo3.jpg",
               "/photo4.jpg",
               "/photo5.jpg",
+              "/photo6.jpg",
+              "/photo7.jpg",
+              "/photo8.jpg",
+              "/photo9.jpg",
+              "/photo10.jpg",
+              "/photo11.jpg",
+              "/photo12.jpg",
+              "/photo13.jpg",
+              "/photo14.jpg",
+              "/photo15.jpg",
             ].map((src, i) => (
               <div key={i} className="group relative aspect-square overflow-hidden border-2 border-[#111111] bg-[#d4d4d4] p-2">
                 <img 
@@ -271,7 +281,7 @@ export default function Home() {
                 <p className="text-[#ea580c] mb-2">Как заехать:</p>
                 <p>1. Заезжаешь с улицы Крымская во двор.</p>
                 <p>2. Едешь прямо по асфальту до конца.</p>
-                <p>3. Гараж с серыми воротами, на котором написано "Мото".</p>
+                <p>3. Гараж с серыми воротами.</p>
               </div>
 
               {/* Мини-карта (координаты уже вставлены) */}
