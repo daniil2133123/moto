@@ -33,7 +33,7 @@ export default function Home() {
   };
 
   return (
-    <main className="min-h-screen bg-[#e5e5e5] text-[#111111] font-sans antialiased selection:bg-[#ea580c] selection:text-white">
+    <main className="min-h-screen bg-[#e5e5e5] text-[#111111] font-sans antialiased selection:bg-[#ea580c] selection:text-white pb-16 md:pb-0">
       
       {/* ВЕРХНЯЯ ТЕХНИЧЕСКАЯ ЛЕНТА */}
       <div className="bg-[#111111] px-4 py-2 text-center text-[10px] font-mono font-bold uppercase tracking-[0.2em] text-white sm:text-xs">
@@ -41,7 +41,7 @@ export default function Home() {
       </div>
 
       {/* ШАПКА */}
-      <header className="sticky top-0 z-50 border-b-2 border-[#111111] bg-[#e5e5e5]/95 backdrop-blur-md">
+      <header className="sticky top-0 z-40 border-b-2 border-[#111111] bg-[#e5e5e5]/95 backdrop-blur-md">
         <div className="mx-auto flex max-w-5xl items-center justify-between px-4 py-3 sm:px-6">
           <div className="flex items-center gap-2">
             <div className="flex h-8 w-8 items-center justify-center bg-[#111111] font-mono text-lg font-black text-white">
@@ -105,7 +105,7 @@ export default function Home() {
         </div>
       </section>
 
-      {/* СТАТИСТИКА (ТВОИ ПРАВКИ) */}
+      {/* СТАТИСТИКА */}
       <section className="border-b-2 border-[#111111] bg-[#111111] text-white">
         <div className="mx-auto grid max-w-5xl grid-cols-2 sm:grid-cols-4">
           {[
@@ -122,7 +122,7 @@ export default function Home() {
         </div>
       </section>
 
-      {/* УСЛУГИ (ПРАЙС) - ТВОИ ПРАВКИ */}
+      {/* УСЛУГИ (ПРАЙС) */}
       <section id="services" className="border-b-2 border-[#111111]">
         <div className="mx-auto max-w-5xl px-4 py-16 sm:px-6">
           <div className="mb-10 flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
@@ -218,7 +218,10 @@ export default function Home() {
             {[
               "/garage.jpg", 
               "/photo1.jpg", 
-              "/photo2.jpg", 
+              "/photo2.jpg",
+              "/photo3.jpg",
+              "/photo4.jpg",
+              "/photo5.jpg",
             ].map((src, i) => (
               <div key={i} className="group relative aspect-square overflow-hidden border-2 border-[#111111] bg-[#d4d4d4] p-2">
                 <img 
@@ -232,7 +235,7 @@ export default function Home() {
         </div>
       </section>
 
-      {/* КОНТАКТЫ И ФОРМА (ИСПРАВЛЕНА ВЕРСТКА) */}
+      {/* КОНТАКТЫ И ФОРМА */}
       <section id="contact" className="bg-[#e5e5e5]">
         <div className="mx-auto grid max-w-5xl md:grid-cols-[1.1fr_1fr] md:items-start">
           
@@ -261,31 +264,45 @@ export default function Home() {
               </div>
             </div>
 
-            {/* Блок со схемой и инструкцией */}
+            {/* Блок с картой и маршрутом */}
             <div className="mt-8 space-y-4">
+              
               <div className="border-2 border-[#111111] bg-[#f0f0f0] p-4 font-mono text-xs font-bold uppercase tracking-wider leading-relaxed">
                 <p className="text-[#ea580c] mb-2">Как заехать:</p>
                 <p>1. Заезжаешь с улицы Крымская во двор.</p>
                 <p>2. Едешь прямо по асфальту до конца.</p>
-                <p>3. Гараж с серыми воротами, на которых написано "Мото".</p>
+                <p>3. Гараж с серыми воротами, на котором написано "Мото".</p>
               </div>
 
+              {/* Мини-карта (координаты уже вставлены) */}
               <div className="border-2 border-[#111111] bg-[#f0f0f0] p-2">
-                <div className="max-h-[300px] overflow-hidden border border-[#111111]/20">
-                  <img 
-                    src="/map.jpg" 
-                    alt="Схема заезда" 
-                    className="w-full h-full object-cover object-top" 
-                  />
-                </div>
-                <p className="text-[10px] font-bold uppercase tracking-widest text-center mt-2 text-[#111111]/60">
-                  Схема заезда во двор
-                </p>
+                <iframe
+                  src="https://yandex.ru/map-widget/v1/?ll=38.926523%2C45.062710&z=17&pt=38.926523%2C45.062710%2Cpm2rdm"
+                  width="100%"
+                  height="200"
+                  frameBorder="0"
+                  className="grayscale-[30%] contrast-125"
+                  allowFullScreen
+                ></iframe>
               </div>
+
+              {/* Кнопка маршрута (координаты уже вставлены) */}
+              <a
+                href="https://yandex.ru/maps/?rtext=~45.062710,38.926523&rtt=auto" 
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex w-full items-center justify-center gap-2 border-2 border-[#111111] bg-[#ea580c] py-3 font-mono text-sm font-bold uppercase tracking-widest text-white transition-colors hover:bg-[#c2410c]"
+              >
+                <svg className="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="2">
+                  <path strokeLinecap="round" strokeLinejoin="round" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
+                  <path strokeLinecap="round" strokeLinejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
+                </svg>
+                Построить маршрут
+              </a>
             </div>
           </div>
 
-          {/* Правая часть: Форма (в рамке) */}
+          {/* Правая часть: Форма */}
           <div className="p-6 sm:p-10">
             <div className="border-2 border-[#111111] bg-[#f0f0f0] p-6 sm:p-8">
               {sent ? (
@@ -375,7 +392,8 @@ export default function Home() {
           <p>Сделано для тех, кто на двух колёсах.</p>
         </div>
       </footer>
-                {/* ПЛАВАЮЩИЕ КНОПКИ ДЛЯ ТЕЛЕФОНА (В СТИЛЕ САЙТА) */}
+
+      {/* ПЛАВАЮЩИЕ КНОПКИ ДЛЯ ТЕЛЕФОНА */}
       <div className="fixed bottom-0 left-0 right-0 z-50 grid grid-cols-2 border-t-2 border-[#111111] bg-[#111111] md:hidden">
         <a
           href="tel:+79180397964"
