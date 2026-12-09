@@ -7,6 +7,9 @@ export default function Home() {
   const [loading, setLoading] = useState(false);
   const [sent, setSent] = useState(false);
   const [error, setError] = useState("");
+  
+  // Состояние для увеличенного фото
+  const [activeImage, setActiveImage] = useState<string | null>(null);
 
   const handleChange = (
     e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement>
@@ -231,14 +234,24 @@ export default function Home() {
               "/photo12.jpg",
               "/photo13.jpg",
               "/photo14.jpg",
-              "/photo15.jpg",
+              "/photo15.jpg", 
             ].map((src, i) => (
-              <div key={i} className="group relative aspect-square overflow-hidden border-2 border-[#111111] bg-[#d4d4d4] p-2">
+              <div 
+                key={i} 
+                onClick={() => setActiveImage(src)}
+                className="group relative aspect-square cursor-pointer overflow-hidden border-2 border-[#111111] bg-[#d4d4d4] p-2 transition-transform hover:-translate-y-1"
+              >
                 <img 
                   src={src} 
                   alt={`Работа ${i + 1}`} 
                   className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105" 
                 />
+                {/* Иконка увеличительного стекла при наведении */}
+                <div className="absolute inset-0 flex items-center justify-center bg-black/40 opacity-0 transition-opacity group-hover:opacity-100">
+                  <svg className="h-8 w-8 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="2">
+                    <path strokeLinecap="round" strokeLinejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0zM10 7v3m0 0v3m0-3h3m-3 0H7" />
+                  </svg>
+                </div>
               </div>
             ))}
           </div>
@@ -249,7 +262,7 @@ export default function Home() {
       <section id="contact" className="bg-[#e5e5e5]">
         <div className="mx-auto grid max-w-5xl md:grid-cols-[1.1fr_1fr] md:items-start">
           
-          {/* Левая часть: Контакты и Схема */}
+          {/* Левая часть: Контакты и Карта */}
           <div className="border-b-2 border-[#111111] p-6 sm:p-10 md:border-b-0 md:border-r-2">
             <h2 className="text-3xl font-black uppercase tracking-tighter sm:text-4xl">Контакты</h2>
             <p className="mt-4 text-base font-medium leading-relaxed text-[#111111]/70">
@@ -274,9 +287,8 @@ export default function Home() {
               </div>
             </div>
 
-            {/* Блок с картой и маршрутом */}
+            {/* Блок с картой */}
             <div className="mt-8 space-y-4">
-              
               <div className="border-2 border-[#111111] bg-[#f0f0f0] p-4 font-mono text-xs font-bold uppercase tracking-wider leading-relaxed">
                 <p className="text-[#ea580c] mb-2">Как заехать:</p>
                 <p>1. Заезжаешь с улицы Крымская во двор.</p>
@@ -284,7 +296,6 @@ export default function Home() {
                 <p>3. Гараж с серыми воротами.</p>
               </div>
 
-              {/* Мини-карта (координаты уже вставлены) */}
               <div className="border-2 border-[#111111] bg-[#f0f0f0] p-2">
                 <iframe
                   src="https://yandex.ru/map-widget/v1/?ll=38.926523%2C45.062710&z=17&pt=38.926523%2C45.062710%2Cpm2rdm"
@@ -296,7 +307,6 @@ export default function Home() {
                 ></iframe>
               </div>
 
-              {/* Кнопка маршрута (координаты уже вставлены) */}
               <a
                 href="https://yandex.ru/maps/?rtext=~45.062710,38.926523&rtt=auto" 
                 target="_blank"
@@ -404,7 +414,7 @@ export default function Home() {
       </footer>
 
       {/* ПЛАВАЮЩИЕ КНОПКИ ДЛЯ ТЕЛЕФОНА */}
-      <div className="fixed bottom-0 left-0 right-0 z-50 grid grid-cols-2 border-t-2 border-[#111111] bg-[#111111] md:hidden">
+      <div className="fixed bottom-0 left-0 right-0 z-40 grid grid-cols-2 border-t-2 border-[#111111] bg-[#111111] md:hidden">
         <a
           href="tel:+79180397964"
           className="flex items-center justify-center gap-2 border-r-2 border-[#111111] bg-[#ea580c] py-4 font-mono text-xs font-bold uppercase tracking-widest text-white active:bg-[#c2410c]"
@@ -426,6 +436,38 @@ export default function Home() {
           WhatsApp
         </a>
       </div>
+
+      {/* МОДАЛЬНОЕ ОКНО ДЛЯ ПРОСМОТРА ФОТО */}
+      {activeImage && (
+        <div 
+          className="fixed inset-0 z-[100] flex items-center justify-center bg-black/95 p-4 backdrop-blur-sm cursor-zoom-out"
+          onClick={() => setActiveImage(null)}
+        >
+          <button 
+            className="absolute right-4 top-4 text-white hover:text-[#ea580c] transition-colors"
+            onClick={(e) => {
+              e.stopPropagation();
+              setActiveImage(null);
+            }}
+          >
+            <svg className="h-10 w-10" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
+            </svg>
+          </button>
+          
+          <img 
+            src={activeImage} 
+            alt="Просмотр" 
+            className="max-h-[90vh] max-w-[90vw] object-contain"
+            onClick={(e) => e.stopPropagation()} 
+          />
+          
+          <p className="absolute bottom-6 text-xs font-mono text-white/50 bg-black/50 px-4 py-2 rounded-full">
+            Нажмите в любом месте, чтобы закрыть
+          </p>
+        </div>
+      )}
+
     </main>
   );
 }
